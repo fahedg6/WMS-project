@@ -3,12 +3,16 @@ public class Product
     public string Sku {get;private set;} = string.Empty;
     public string Name {get;private set;} = string.Empty;
     public int Quantity {get;private set;}
+    public int ReorderLevel {get;private set;}
 
-    public Product (string sku, string name, int initialQuantity = 0)
+    public Product (string sku, string name, int initialQuantity = 0, int reorderLevel = 0)
     {
         Sku = sku;
         Name = name;
         Quantity = initialQuantity;
+        if(reorderLevel < 0)
+        throw new ArgumentOutOfRangeException(nameof(reorderLevel),"Reorder level cannot be negative");
+        ReorderLevel = reorderLevel;
     }
     public void ReceiveStock (int amount)
     {

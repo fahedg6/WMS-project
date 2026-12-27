@@ -1,4 +1,5 @@
-﻿using Wms.Api.Domain;
+﻿using System.Runtime.CompilerServices;
+using Wms.Api.Domain;
 using Xunit;
 
 namespace Wms.Tests;
@@ -24,5 +25,12 @@ public class UnitTest1
     {
         var product = new Product("SKU-1","Bolt",3);
         Assert.Throws<InvalidOperationException>(() => product.Issuestock(5));
+    }
+    [Fact]
+    public void Issuestock_zeroOrNegative()
+    {
+        var product = new Product("SKU-1","Bolt",10);
+        Assert.Throws<ArgumentOutOfRangeException>(() => product.ReceiveStock(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => product.ReceiveStock(-3));
     }
 }
