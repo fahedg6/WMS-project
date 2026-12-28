@@ -1,3 +1,4 @@
+
 public class Product
 {   public Guid Id {get;private set;} = Guid.NewGuid();
     public string Sku {get;private set;} = string.Empty;
@@ -5,6 +6,7 @@ public class Product
     public int Quantity {get;private set;}
     public int ReorderLevel {get;private set;}
 
+    protected Product() { }
     public Product (string sku, string name, int initialQuantity = 0, int reorderLevel = 0)
     {
         Sku = sku;
